@@ -17,6 +17,7 @@ import LeaveListPage from "./pages/leave/LeaveList";
 import TimesheetPage from "./pages/timesheet/Timesheet";
 import StockPage from "./pages/stock/Stock";
 import ReportPage from "./pages/reports/Report";
+import SettingsPage from "./pages/settings/Settings";
 
 function AppLayout() {
   return (
@@ -34,6 +35,7 @@ function AppLayout() {
             <Route path="/timesheet" element={<TimesheetPage />} />
             <Route path="/stock" element={<StockPage />} />
             <Route path="/reports" element={<ReportPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Routes>
         </main>
       </div>

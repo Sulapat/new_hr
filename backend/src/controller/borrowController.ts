@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
-import { successResponse, errorResponse } from "../../../../hr-main/backend/src/utils/response";
+import { successResponse, errorResponse } from "../utils/response";
 
 const prisma = new PrismaClient();
 

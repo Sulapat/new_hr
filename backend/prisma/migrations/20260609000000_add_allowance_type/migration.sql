@@ -1,0 +1,1 @@
+ALTER TABLE "OTRequest" ADD COLUMN IF NOT EXISTS "allowanceType" TEXT;

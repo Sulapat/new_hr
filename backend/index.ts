@@ -24,6 +24,8 @@ import itemRoutes from "./src/router/itemRoute";
 import stockRoutes from "./src/router/stockRoute";
 import borrowRoutes from "./src/router/borrowRoute";
 import reportRoutes from "./src/router/reportRoute";
+import otRateRoutes from "./src/router/otRateRoute";
+import holidayRoutes from "./src/router/holidayRoute";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -52,6 +54,7 @@ app.use("/api/companies", companyRoutes);
 app.use("/api/ot", otRoutes);
 app.use("/api/ot-approvals", otApprovalRoutes);
 app.use("/api/ot-types", otTypeRoutes);
+app.use("/api/ot-rates", otRateRoutes);
 
 // Leave
 app.use("/api/leave", leaveRoutes);
@@ -62,13 +65,16 @@ app.use("/api/timesheets", timesheetRoutes);
 app.use("/api/type-works", typeWorkRoutes);
 app.use("/api/places", placeRoutes);
 
-// Stock
+// Stock & Borrow
 app.use("/api/items", itemRoutes);
 app.use("/api/stock", stockRoutes);
 app.use("/api/borrows", borrowRoutes);
 
 // Reports
 app.use("/api/reports", reportRoutes);
+
+// Settings
+app.use("/api/holidays", holidayRoutes);
 
 // ─── Health check ───────────────────────────────────────
 app.get("/health", (_req, res) => {
