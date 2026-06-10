@@ -1,0 +1,21 @@
+import { Router } from "express";
+import { getUsers, getUserById, createUser, updateUser, deleteUser, uploadAvatar } from "../controller/userController";
+import { authenticate } from "../middleware/authMiddleware";
+import { hrAndAbove, adminOnly } from "../middleware/roleGuard";
+import { upload } from "../middleware/uploadMiddleware";
+import { canViewEmployee, canEditEmployee, canAddEmployee, canDeleteEmployee } from "../middleware/roleGuard";
+
+const router = Router();
+router.use(authenticate);
+router.get("/", hrAndAbove, getUsers);
+router.get("/",        canViewEmployee,   getUsers);
+router.get("/:id",     canViewEmployee,   getUserById);
+router.post("/",       canAddEmployee,    createUser);
+router.patch("/:id",   canEditEmployee,   updateUser);
+router.delete("/:id",  canDeleteEmployee, deleteUser);
+router.get("/:id", getUsers);
+router.post("/", hrAndAbove, createUser);
+router.patch("/:id", hrAndAbove, updateUser);
+router.delete("/:id", adminOnly, deleteUser);
+router.post("/:id/avatar", upload.single("avatar"), uploadAvatar);
+export default router;
